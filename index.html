@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipCheck — release-risk agent for indie devs</title>
+<meta name="description" content="Paste a diff. ShipCheck scores release risk, lists the missing tests, and drafts your rollback plan and release notes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">🚀 ShipCheck</div>
+    <h1>Paste a diff.<br>Know if it is safe to ship.</h1>
+    <p class="sub">An AI-agent-style release reviewer for indie devs: risk score, missing tests, rollback plan and release notes — in seconds, no signup, runs 100% in your browser.</p>
+    <div class="stats">
+      <div><strong>9</strong><span>risk signal rules</span></div>
+      <div><strong>0</strong><span>data leaves your browser</span></div>
+      <div><strong>1</strong><span>paste to a ship decision</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card">
+    <h2>1 · Your change</h2>
+    <label>Change title
+      <input id="title" type="text" value="Add Stripe checkout + session refresh" maxlength="120">
+    </label>
+    <label>Unified diff (git diff output) or code snippet
+      <textarea id="diff" rows="16" spellcheck="false" placeholder="diff --git a/src/auth.js b/src/auth.js&#10;+ ..."></textarea>
+    </label>
+    <div class="row">
+      <button id="analyze" class="primary">Analyze release risk</button>
+      <button id="sample-risky" type="button">Load risky sample</button>
+      <button id="sample-safe" type="button">Load safe sample</button>
+    </div>
+    <p class="hint">Tip: run <code>git diff main...HEAD</code> in your repo and paste the output.</p>
+  </section>
+
+  <section class="card" id="result" aria-live="polite">
+    <h2>2 · Ship decision</h2>
+    <div id="empty" class="empty">Run an analysis to see the risk score, missing tests and rollback plan here.</div>
+    <div id="report" hidden>
+      <div class="score-row">
+        <div class="gauge"><span id="score">0</span><small>/100</small></div>
+        <div>
+          <div id="level" class="level">—</div>
+          <div id="meta" class="meta"></div>
+        </div>
+      </div>
+      <h3>Risk signals</h3>
+      <ul id="signals"></ul>
+      <h3>Missing tests to add</h3>
+      <ul id="tests" class="check"></ul>
+      <h3>Rollback plan</h3>
+      <ul id="rollback"></ul>
+      <h3>Release notes draft</h3>
+      <ul id="notes"></ul>
+      <div class="row">
+        <button id="copy" class="primary" type="button">Copy Markdown report</button>
+        <button id="download" type="button">Download .md</button>
+      </div>
+      <p id="copied" class="hint" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<section class="wrap card how">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Parse</strong> — ShipCheck splits your diff per file and counts added/removed lines.</li>
+    <li><strong>Score</strong> — nine risk rules (auth, payments, migrations, deletions, config, API, concurrency, security, UI) plus change size and missing-test penalties.</li>
+    <li><strong>Act</strong> — you get concrete tests to write, a rollback checklist tailored to the signals found, and release notes you can paste into your PR.</li>
+  </ol>
+  <p class="hint">Built during the Fireworks Ultra-fast Buildathon (Dec 14–20, 2026) with a coding agent connected to Fireworks Nexus. Static signals only — always review before shipping.</p>
+</section>
+
+<footer class="wrap foot">ShipCheck · Indie track · Open-weight Nexus option · MIT</footer>
+<script src="analyzer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
